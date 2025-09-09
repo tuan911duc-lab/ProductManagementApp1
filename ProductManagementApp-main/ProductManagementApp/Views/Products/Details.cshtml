@@ -1,0 +1,25 @@
+@model ProductManagementApp.Models.Product
+@{
+    ViewData["Title"] = "Chi tiết Sản phẩm";
+}
+
+<h2 class="mb-3">Chi tiết Sản phẩm</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">ID</dt>
+    <dd class="col-sm-10">@Model.Id</dd>
+
+    <dt class="col-sm-2">Tên</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+
+    <dt class="col-sm-2">Giá</dt>
+    <dd class="col-sm-10">@Model.Price</dd>
+
+    <dt class="col-sm-2">Danh mục</dt>
+    <dd class="col-sm-10">@Model.Category</dd>
+
+    <dt class="col-sm-2">Ngày phát hành</dt>
+    <dd class="col-sm-10">@Model.ReleaseDate.ToShortDateString()</dd>
+</dl>
+
+<a class="btn btn-secondary" asp-action="Index">Quay lại danh sách</a>

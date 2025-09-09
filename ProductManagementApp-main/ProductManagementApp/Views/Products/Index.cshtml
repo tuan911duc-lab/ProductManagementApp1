@@ -1,0 +1,41 @@
+@model IEnumerable<ProductManagementApp.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách Sản phẩm";
+}
+
+<h2 class="mb-3">Danh sách Sản phẩm</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Chưa có sản phẩm nào. Hãy kiểm tra file <code>Data/products.txt</code>.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên Sản phẩm</th>
+                <th>Giá</th>
+                <th>Danh mục</th>
+                <th>Ngày phát hành</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+                <td>@product.Category</td>
+                <td>@product.ReleaseDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@product.Id">Chi tiết</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
